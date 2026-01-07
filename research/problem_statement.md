@@ -1,1 +1,0 @@
-le produit que nous mettons en place, permettra de lire facilement des histoires adaptées a ses gouts, publier sans barrières, recevoir des retours, developper sa créativité, s'entrainer et faire partie d'une communauté.
