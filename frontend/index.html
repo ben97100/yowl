@@ -11,141 +11,209 @@
 
 <body>
 
-<nav class="navbar border-bottom tales-navbar">
-  <div class="container">
+<nav class="tales-bottomnav d-lg-none" aria-label="Navigation mobile">
+  <a class="bn-item active" href="index.html" aria-label="Accueil">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3 3 10v11h6v-7h6v7h6V10L12 3z"></path>
+    </svg>
+  </a>
+
+  <a class="bn-item" href="#stories" aria-label="Stories">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16v14H4V7zm0-4h16v4H4V3zm2 0 3 4h3L9 3H6zm8 0 3 4h3l-3-4h-3z"></path>
+    </svg>
+  </a>
+
+  <a class="bn-item" href="#rank" aria-label="Classement">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19 4h-2V3H7v1H5a1 1 0 0 0-1 1v3a5 5 0 0 0 5 5 6 6 0 0 0 2 2v2H8v2h8v-2h-3v-2a6 6 0 0 0 2-2 5 5 0 0 0 5-5V5a1 1 0 0 0-1-1zM6 8V6h1v4a3 3 0 0 1-1-2zm12 0a3 3 0 0 1-1 2V6h1v2z"></path>
+    </svg>
+  </a>
+
+  <a class="bn-item" href="#search" aria-label="Recherche">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M10 2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"></path>
+    </svg>
+  </a>
+
+  <a class="bn-item" href="#profile" aria-label="Profil">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5C21 16.5 17 14 12 14z"></path>
+    </svg>
+  </a>
+</nav>
+
+<nav class="tales-mobilebar d-lg-none" aria-label="Header mobile">
+  <button class="mb-btn" type="button"
+          data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
+          aria-label="Menu">
+    ☰
+  </button>
+
+  <a class="mb-logo" href="index.html" aria-label="Accueil">Tales</a>
+
+  <button class="mb-fab" type="button"
+          data-bs-toggle="modal" data-bs-target="#writeStoryModal"
+          aria-label="Publier">
+    +
+  </button>
+</nav>
+
+<div class="offcanvas offcanvas-start tales-offcanvas" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="mobileMenuLabel">Menu</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <div class="d-grid gap-2">
+      <a class="btn btn-tales" href="index.html">Accueil</a>
+      <a class="btn btn-tales" href="#rank">Classement</a>
+      <a class="btn btn-tales" href="#challenge">Challenge</a>
+      <a class="btn btn-tales" href="#profile">Profil</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar tales-navbar">
+  <div class="container tales-nav-layout d-flex align-items-center">
+
     <a class="navbar-brand fw-bold" href="index.html">Tales</a>
 
-    <div class="ms-auto d-flex align-items-center gap-3">
-      <button
-        type="button"
-        class="btn btn-tales d-flex align-items-center gap-2"
-        data-bs-toggle="modal"
-        data-bs-target="#writeStoryModal"
-      >
+    <div class="tales-nav-center mx-auto">
+      <div class="tales-search d-flex align-items-center gap-2">
+        <span class="tales-icon">🔎</span>
+        <input class="tales-search-input" type="search" placeholder="Chercher une histoire..." />
+      </div>
+    </div>
+
+    <div class="tales-nav-right d-flex align-items-center gap-3">
+      <button class="btn btn-tales d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#writeStoryModal">
         <span class="fw-bold fs-5">+</span>
         <span>Publier une histoire</span>
       </button>
-
-      <img src="avatar.png" class="rounded-circle" width="40" height="40" alt="Profil utilisateur">
+      <img src="avatar.png" width="40" height="40" class="rounded-circle" alt="Profil">
     </div>
+
   </div>
 </nav>
 
 <div class="stories-viewport">
   <div class="container">
     <div class="row g-3">
-        <div class="stories-filters">
+
+      <div class="col-12">
+        <div class="stories-filters d-flex flex-column align-items-start gap-2">
+          <div class="d-flex gap-2 flex-wrap">
             <button class="filter-btn active">Tendance</button>
             <button class="filter-btn">Populaire</button>
             <button class="filter-btn">Récent</button>
             <button class="filter-btn">Challenge</button>
-        </div>
-
-      <div class="col-lg-9 stories-col">
-
-        <section class="story-page">
-          <div class="row g-3 w-100 stories-grid">
-
-            <div class="col-md-6 story-cell">
-              <a class="story-link" href="story.html">
-                <div class="story-card">
-                  <div class="story-bg" style="background-image:url('https://picsum.photos/800/600?1')">
-                    <div class="story-title">La nuit silencieuse</div>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="col-md-6 story-cell">
-              <a class="story-link" href="story.html">
-                <div class="story-card">
-                  <div class="story-bg" style="background-image:url('https://picsum.photos/800/600?2')">
-                    <div class="story-title">Le dernier message</div>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="col-md-6 story-cell">
-              <a class="story-link" href="story.html">
-                <div class="story-card">
-                  <div class="story-bg" style="background-image:url('https://picsum.photos/800/600?3')">
-                    <div class="story-title">Chroniques d’ailleurs</div>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="col-md-6 story-cell">
-              <a class="story-link" href="story.html">
-                <div class="story-card">
-                  <div class="story-bg" style="background-image:url('https://picsum.photos/800/600?4')">
-                    <div class="story-title">Avant l’aube</div>
-                  </div>
-                </div>
-              </a>
-            </div>
-            <div class="col-md-6 story-cell">
-              <a class="story-link" href="story.html">
-                <div class="story-card">
-                  <div class="story-bg" style="background-image:url('https://picsum.photos/800/600?3')">
-                    <div class="story-title">Chroniques d’ailleurs</div>
-                  </div>
-                </div>
-              </a>
-            </div>
           </div>
-        </section>
+
+          <div class="dropdown">
+            <button class="filter-btn dropdown-toggle" data-bs-toggle="dropdown">
+              Toutes les catégories
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Horreur</a></li>
+              <li><a class="dropdown-item" href="#">Romance</a></li>
+              <li><a class="dropdown-item" href="#">Aventure</a></li>
+              <li><a class="dropdown-item" href="#">Action</a></li>
+              <li><a class="dropdown-item" href="#">Crime</a></li>
+              <li><a class="dropdown-item" href="#">Mystère</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
 
-      <div class="col-lg-3 sidebar-col">
+      <div class="col-lg-9 stories-col">
+        <div class="row g-3 stories-grid">
 
-        <div class="card rank-card border-0 mb-3">
-          <div class="card-body">
+          <div class="col-md-6 story-cell">
+            <a href="story.html" class="story-link">
+              <div class="story-card">
+                <div class="story-bg" style="background-image:url('https://picsum.photos/800/600?1')">
+                  <div class="story-header">
+                    <img src="avatar.png" class="story-avatar" alt="">
+                  </div>
+                  <div class="story-title">La nuit silencieuse</div>
+                  <div class="story-counter">128</div>
+                </div>
+              </div>
+            </a>
+          </div>
 
-            <div class="text-center">
-              <span class="rank-icon"></span>
+          <div class="col-md-6 story-cell">
+            <a href="story.html" class="story-link">
+              <div class="story-card">
+                <div class="story-bg" style="background-image:url('https://picsum.photos/800/600?2')">
+                  <div class="story-header">
+                    <img src="avatar.png" class="story-avatar" alt="">
+                  </div>
+                  <div class="story-title">Le dernier message</div>
+                  <div class="story-counter">96</div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-6 story-cell">
+            <a href="story.html" class="story-link">
+              <div class="story-card">
+                <div class="story-bg" style="background-image:url('https://picsum.photos/800/600?3')">
+                  <div class="story-header">
+                    <img src="avatar.png" class="story-avatar" alt="">
+                  </div>
+                  <div class="story-title">Chroniques d’ailleurs</div>
+                  <div class="story-counter">82</div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-6 story-cell">
+            <a href="story.html" class="story-link">
+              <div class="story-card">
+                <div class="story-bg" style="background-image:url('https://picsum.photos/800/600?4')">
+                  <div class="story-header">
+                    <img src="avatar.png" class="story-avatar" alt="">
+                  </div>
+                  <div class="story-title">Avant l’aube</div>
+                  <div class="story-counter">61</div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-lg-3 sidebar-col" id="rank">
+
+        <div class="rank-wrap mb-3">
+          <div class="rank-trophy">🏆</div>
+
+          <div class="card rank-card">
+            <div class="card-body">
+              <h6 class="fw-bold text-center mb-3">Rank of the week</h6>
+              <ol class="list-unstyled small mb-0 rank-list">
+                <li><span>1. Papa aime maman</span><span>128</span></li>
+                <li><span>2. Crack crack</span><span>96</span></li>
+                <li><span>3. Étang salé pas sucré</span><span>82</span></li>
+                <li><span>4. Papa a le RSA</span><span>61</span></li>
+                <li><span>5. Le gâteau d’Alice</span><span>54</span></li>
+                <li><span>6. Benoît aime les glands</span><span>39</span></li>
+                <li><span>7. Charlie passe moi</span><span>27</span></li>
+              </ol>
             </div>
-
-            <h6 class="fw-bold text-center mt-2 mb-3">Rank of the week</h6>
-
-            <ol class="list-unstyled small mb-0 rank-list">
-              <li class="d-flex justify-content-between align-items-center">
-                <span>1. Papa aime maman</span>
-                <span class="rank-count"></span>
-              </li>
-              <li class="d-flex justify-content-between align-items-center">
-                <span>2. Crack crack</span>
-                <span class="rank-count"></span>
-              </li>
-              <li class="d-flex justify-content-between align-items-center">
-                <span>3. Étang salé pas sucré</span>
-                <span class="rank-count"></span>
-              </li>
-              <li class="d-flex justify-content-between align-items-center">
-                <span>4. Papa a le RSA</span>
-                <span class="rank-count"></span>
-              </li>
-              <li class="d-flex justify-content-between align-items-center">
-                <span>5. Le gâteau d’Alice</span>
-                <span class="rank-count"></span>
-              </li>
-              <li class="d-flex justify-content-between align-items-center">
-                <span>6. Benoît aime les glands</span>
-                <span class="rank-count"></span>
-              </li>
-              <li class="d-flex justify-content-between align-items-center">
-                <span>7. Charlie passe moi</span>
-                <span class="rank-count"></span>
-              </li>
-            </ol>
-
           </div>
         </div>
 
-        <div class="card challenge-card border-0">
+        <div class="card challenge-card" id="challenge">
           <div class="card-body text-center">
             <h6 class="fw-bold mb-2">Weekly Challenge</h6>
+            <p class="small mb-0">Écris une histoire avec le thème imposé.</p>
           </div>
         </div>
 
@@ -155,34 +223,21 @@
   </div>
 </div>
 
-<div class="modal fade" id="writeStoryModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="writeStoryModal" tabindex="-1">
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content tales-modal">
-
       <div class="modal-header">
-        <h1 class="modal-title fs-5 fw-bold">Écrire une histoire</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        <h5 class="modal-title">Écrire une histoire</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
       </div>
-
-      <form>
-        <div class="modal-body">
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Titre</label>
-            <input name="title" type="text" class="form-control" placeholder="Ex: La nuit où tout a changé…" required>
-          </div>
-
-          <div class="mb-2">
-            <label class="form-label fw-semibold">Histoire</label>
-            <textarea name="story" class="form-control" rows="8" placeholder="Écris ton histoire ici…" required></textarea>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
-          <button type="submit" class="btn btn-tales">Publier</button>
-        </div>
-      </form>
-
+      <div class="modal-body">
+        <input class="form-control mb-3" placeholder="Titre">
+        <textarea class="form-control" rows="8" placeholder="Ton histoire..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button class="btn btn-tales">Publier</button>
+      </div>
     </div>
   </div>
 </div>
