@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Story</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style-story.css">
+  <style>
+    :root{
+  --bg: #E7E9EB;
+  --panel-gray: #D9D9D9;
+  --panel-purple: #8F7BFF;
+
+  --line: rgba(0,0,0,0.12);
+  --text: #000;
+
+  --radius: 16px;
+  --nav-h: 72px;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.tales-navbar{
+  min-height: var(--nav-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.tales-avatar{
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 16px;
+}
+
+.btn-tales{
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.20) 0%, rgba(143,123,255,0.25) 100%),
+    #E5E7EB;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 600;
+  color: #000;
+}
+
+.btn-tales:hover{
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.26) 0%, rgba(143,123,255,0.30) 100%),
+    #E5E7EB;
+}
+
+.tales-search{
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  min-width: 260px;
+}
+
+.tales-search-input{
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+}
+
+.tales-icon{
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.tales-surface{
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.35);
+}
+
+.tales-field{
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 10px 12px;
+}
+
+.tales-field-label{
+  font-size: 12px;
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
+
+.tales-field-value{
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tales-panel{
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--panel-gray) 0%, var(--panel-purple) 100%);
+}
+
+.tales-panel-head{
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.35);
+  border-bottom: 1px solid rgba(0,0,0,0.10);
+  font-weight: 700;
+}
+
+.tales-panel-body{
+  background: rgba(255,255,255,0.75);
+  padding: 14px 14px;
+  min-height: 340px;
+}
+
+.tales-comments .tales-panel-body{
+  min-height: 280px;
+}
+
+.tales-comments-body{
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
+  overflow:auto;
+  max-height: 360px;
+}
+
+.tales-comment{
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(0,0,0,0.10);
+  border-radius: 12px;
+  padding: 10px 10px;
+}
+
+.tales-comment-meta{
+  font-size: 12px;
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
+
+.tales-comment-text{
+  font-size: 14px;
+}
+
+.tales-comment-form{
+  display:flex;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid rgba(0,0,0,0.10);
+  background: rgba(255,255,255,0.35);
+}
+
+.tales-input{
+  flex:1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+@media (max-width: 991.98px){
+  .tales-search{ min-width: 160px; }
+  .tales-panel-body{ min-height: 260px; }
+}
+
+/* ===== MOBILE STORY TITLE ===== */
+.story-mobile-title{
+  text-align: center;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 10px 12px;
+  background: rgba(231,233,235,0.92);
+  border-bottom: 1px solid rgba(0,0,0,0.10);
+  backdrop-filter: blur(10px);
+}
+
+/* ===== MOBILE ACTIONS (bas-gauche) ===== */
+.story-actions{
+  position: fixed;
+  left: 14px;
+  bottom: 118px; /* au-dessus de la bottom nav */
+  z-index: 2600;
+  display: flex;
+  gap: 10px;
+}
+
+.story-action{
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: rgba(255,255,255,0.92);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: 18px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+}
+
+.story-action:active{
+  transform: translateY(1px);
+}
+
+/* ===== Laisser la place pour la bottom nav ===== */
+@media (max-width: 768px){
+  body{
+    padding-bottom: 110px;
+  }
+
+  /* header story clean : on masque les gros éléments de desktop */
+  .tales-navbar .tales-search,
+  .tales-navbar .btn-tales,
+  .tales-navbar .tales-avatar{
+    display: none !important;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+<div class="story-mobile-title" id="storyTitle"></div>
+
+<main class="container py-4">
+  <div class="tales-panel">
+    <div class="tales-panel-head">Histoire</div>
+    <div class="tales-panel-body" id="storyContent"></div>
+  </div>
+
+  <div class="tales-panel tales-comments mt-3">
+    <div class="tales-panel-head">Commentaires</div>
+
+    <div class="tales-panel-body tales-comments-body" id="comments"></div>
+
+    <form id="commentForm" class="tales-comment-form">
+      <input class="tales-input" id="commentInput" placeholder="Écrire un commentaire">
+      <button class="btn btn-tales">Envoyer</button>
+    </form>
+  </div>
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+
+const story = JSON.parse(sessionStorage.getItem("story"));
+const token = sessionStorage.getItem("token");
+
+const titleEl = document.getElementById("storyTitle");
+const contentEl = document.getElementById("storyContent");
+const commentsEl = document.getElementById("comments");
+const form = document.getElementById("commentForm");
+const input = document.getElementById("commentInput");
+
+/* ===== STORY ===== */
+titleEl.textContent = story.title;
+contentEl.textContent = story.content;
+
+/* ===== JOIN ROOM ===== */
+socket.emit("joinStory", story.id);
+
+/* ===== LOAD COMMENTS (IMPORTANT) ===== */
+fetch("/chargement_post", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ storyId: story.id })
+})
+.then(res => res.json())
+.then(data => {
+  commentsEl.innerHTML = "";
+
+  data.posts.forEach(c => {
+    addComment(c.username, c.content);
+  });
+});
+
+/* ===== SEND COMMENT ===== */
+form.onsubmit = e => {
+  e.preventDefault();
+
+  const text = input.value.trim();
+  if (!text) return;
+
+  const payload = JSON.parse(atob(token.split(".")[1]));
+
+  socket.emit("newComment", {
+    storyId: story.id,
+    text,
+    user: {
+      id: payload.id,
+      username: payload.username
+    }
+  });
+
+  input.value = "";
+};
+
+/* ===== RECEIVE LIVE COMMENT ===== */
+socket.on("receiveComment", c => {
+  addComment(c.username, c.content);
+});
+
+/* ===== UI ===== */
+function addComment(username, content) {
+  const div = document.createElement("div");
+  div.className = "tales-comment";
+  div.innerHTML = `
+    <div class="tales-comment-meta">${username}</div>
+    <div class="tales-comment-text">${content}</div>
+  `;
+  commentsEl.appendChild(div);
+  commentsEl.scrollTop = commentsEl.scrollHeight;
+}
+</script>
+
+
+</body>
+</html>

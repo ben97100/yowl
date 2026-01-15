@@ -1,0 +1,19 @@
+{
+  "name": "social_network_project_test_mini_2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.2.1",
+    "jwt-simple": "^0.5.6",
+    "mysql2": "^3.16.0",
+    "socket.io": "^4.8.3"
+  }
+}

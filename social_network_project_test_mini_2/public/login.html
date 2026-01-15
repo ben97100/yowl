@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>se connecter</h1>
+    <form id="login-form">
+        <label for="username"></label>
+        <input type="text" name="username" placeholder="username" required>
+        <label for="password"></label>
+        <input type="password" name="password" placeholder="password" required>
+        <input type="submit" value="send">
+    </form>
+    <span></span>
+</body>
+<script>
+    const form = document.getElementById("login-form")
+    form.addEventListener("submit",(e)=>{
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form))
+        fetch("/login",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body: JSON.stringify(data)
+        }).then(res => res.json()).then(res => {
+            if(res.token){
+                sessionStorage.setItem("token",res.token);
+                window.location.href="/home"
+            }else{
+                document.querySelector("span").innerText = res.message
+            }
+        })
+    })
+</script>
+</html>

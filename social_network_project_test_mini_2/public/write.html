@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire avec Titre et Texte</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e9e9e9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Formulaire de Titre et Texte</h2>
+        
+        <!-- Formulaire -->
+        <form id="textForm">
+            <label for="title">Titre</label>
+            <input type="text" id="title" placeholder="Entrez un titre" required>
+
+            <label for="content">Texte</label>
+            <textarea id="content" rows="5" placeholder="Écrivez votre texte ici" required></textarea>
+
+            <button type="submit">Envoyer</button>
+        </form>
+        
+        <!-- Section pour afficher les résultats -->
+        <div id="output"></div>
+    </div>
+
+    <script>
+        const token = sessionStorage.getItem("token")
+        const isChallenge = sessionStorage.getItem("isChallenge")
+        // Récupérer le formulaire
+        const form = document.getElementById('textForm');
+        
+        // Ajouter un écouteur d'événement sur la soumission du formulaire
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Empêche la soumission du formulaire et le rechargement de la page
+
+            // Récupérer les valeurs des champs titre et texte
+            const title = document.getElementById('title').value;
+            const content = document.getElementById('content').value;
+
+            fetch("/posts",{
+                method:"POST",
+                headers: { 'Authorization': 'Bearer ' + token, "Content-Type":"application/json" },
+                body: JSON.stringify({isChallenge:isChallenge,title:title,content:content})
+            }).then(res => res.json()).then(res =>{
+                const output = document.getElementById("output")
+                if(res.error){
+                    output.innerText = res.error
+                }else{
+                    output.innerText = res.message
+                    content.value = ""
+                }
+            })
+
+            // Afficher le titre et le texte dans la section output
+            // const outputDiv = document.getElementById('output');
+            // outputDiv.innerHTML = `<h3>${title}</h3><p>${content}</p>`;
+        });
+    </script>
+
+</body>
+</html>
