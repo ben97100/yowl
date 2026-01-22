@@ -69,3 +69,10 @@
 - Utiliser les options d’accessibilité à chaque visite.
 - Revenir sur la plateforme **au moins une fois par semaine**.
 - Terminer une histoire sans devoir interrompre la lecture.
+
+
+## Rôle dans le projet
+
+Ce persona représente un utilisateur avec des besoins d’accessibilité spécifiques.
+Il n’est pas une cible principale du MVP, mais a servi de référence pour guider
+les choix de lisibilité, de contraste et de simplicité de l’interface.

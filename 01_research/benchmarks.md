@@ -1,42 +1,54 @@
-# Analyse des solutions similaires et différenciation du projet
+# Analyse des solutions existantes et différenciation
 
-## 1. Analyse des solutions similaires ou apparentées
+## 1. Panorama des solutions existantes
 
-Il existe plusieurs plateformes permettant aux utilisateurs de lire et d’écrire des histoires ou des contenus narratifs :
+Plusieurs plateformes permettent aux utilisateurs de lire, écrire et partager des contenus narratifs ou textuels :
 
-- **Wattpad** : plateforme dédiée à l’écriture et à la lecture d’histoires, avec des fonctionnalités de commentaires et de likes.
-- **Medium** : site de publication de récits et d’articles, principalement orienté vers le partage de textes.
-- **Reddit (communautés d’écriture)** : permet aux utilisateurs de publier des histoires et de voter pour leurs contenus préférés.
-- **Webtoon et plateformes similaires** : combinent narration et illustration, mais sont principalement orientées vers la bande dessinée.
+- **Wattpad**  
+  Plateforme orientée vers l’écriture et la lecture d’histoires longues, avec un fort accent mis sur la communauté (likes, commentaires).
+  Toutefois, la visibilité des contenus repose largement sur la popularité, ce qui favorise les auteurs déjà établis et peut décourager les nouveaux utilisateurs.
 
-Ces plateformes proposent généralement :
-- la publication et la lecture d’histoires
-- des interactions via commentaires ou votes
-- une mise en avant des contenus populaires
+- **Medium**  
+  Service de publication de récits et d’articles offrant une expérience de lecture épurée.
+  La plateforme privilégie une écriture libre et individuelle, sans mécanismes ludiques ni contraintes favorisant la créativité collective.
 
-Cependant, elles ne proposent pas de **défis d’écriture structurés**, avec des **contraintes précises** (nombre de mots limité, mots imposés), ni de **système de concours hebdomadaire combiné à l’illustration par intelligence artificielle**.
+- **Reddit (communautés d’écriture)**  
+  Permet le partage de textes et l’interaction via les votes et les commentaires.
+  Cependant, l’écriture créative n’est pas l’objectif principal de la plateforme, et les discussions sont souvent fragmentées.
+
+- **Webtoon et plateformes similaires**  
+  Axées sur la narration illustrée, ces plateformes se concentrent principalement sur la bande dessinée et nécessitent des compétences graphiques, limitant l’accessibilité pour certains créateurs.
 
 ---
 
-## 2. Différenciation et originalité du projet
+## 2. Limites identifiées
 
-Le réseau social proposé se distingue par plusieurs éléments innovants :
+L’analyse de ces solutions met en évidence plusieurs limites communes :
 
-- Il est entièrement centré sur la **création et le partage d’histoires**
+- Une forte dépendance aux métriques de popularité (likes, algorithmes)
+- Peu ou pas de cadres créatifs structurés
+- Une mise en avant limitée des nouveaux créateurs
+- Des formats souvent longs, peu adaptés à une consommation rapide
+
+---
+
+## 3. Différenciation du projet
+
+Le projet proposé se distingue par une approche centrée sur la **créativité sous contrainte** et l’engagement régulier :
+
+- L’application est dédiée à la **création et au partage d’histoires courtes**
+- Des **défis d’écriture hebdomadaires** sont proposés, incluant :
+  - une limite de mots
+  - des mots imposés à intégrer
 - Les utilisateurs peuvent :
-  - écrire et publier leurs histoires
-  - lire celles des autres utilisateurs
-  - voter pour leur histoire préférée
-- Un **gagnant est désigné chaque semaine** en fonction des votes de la communauté
-- Chaque semaine, un **challenge d’écriture** est proposé, avec :
-  - un **nombre de mots limité**
-  - des **mots obligatoires à intégrer dans l’histoire**
-- Les histoires peuvent être **illustrées automatiquement grâce à une intelligence artificielle**, rendant l’expérience plus immersive
-- Le projet encourage la **créativité sous contrainte**, l’engagement régulier et l’interaction communautaire
+  - publier leur histoire
+  - lire celles des autres participants
+  - voter pour leur contribution préférée
+- Un gagnant est désigné chaque semaine sur la base des votes communautaires
+- L’objectif est de favoriser la participation, l’équité entre les auteurs et des échanges créatifs de qualité
 
 ---
 
-## 3. Résumé
+## 4. Synthèse
 
-> Ce réseau social se différencie des plateformes existantes en proposant des challenges d’écriture hebdomadaires avec contraintes (limite de mots et mots imposés), un système de vote communautaire pour désigner un gagnant chaque semaine, ainsi que l’illustration des histoires par intelligence artificielle.
-
+> Le projet se différencie des plateformes existantes en proposant un réseau social centré sur des histoires courtes, structurées autour de défis d’écriture réguliers avec contraintes, favorisant la créativité, l’engagement et l’équité entre les participants.

@@ -1,88 +1,89 @@
-# Notes issues de discussions avec des camarades de classe
+# Notes issues d’entretiens utilisateurs
 
-Dans le cadre de la conception d’un réseau social dédié aux histoires, trois entretiens structurés ont été menés avec des camarades de classe afin d’identifier leurs besoins, leurs frustrations, leurs habitudes et leurs attentes.
+Dans le cadre de la conception du produit, trois entretiens semi-directifs ont été menés auprès de camarades de classe.
+Chaque entretien a duré environ 15 à 20 minutes et visait à identifier les habitudes, besoins, frustrations et attentes liées à la lecture et à l’écriture de contenus narratifs en ligne.
 
 ---
 
 ## Entretien 1 – Camarade A (lecteur régulier)
 
-**Habitudes :**
+**Habitudes**
 - Lit des histoires en ligne plusieurs fois par semaine
-- Préfère lire sur téléphone
-- Alterne entre histoires courtes et récits plus longs
+- Utilise principalement son téléphone
+- Consomme aussi bien des formats courts que des récits plus longs
 
-**Besoins :**
+**Besoins**
 - Accéder facilement à des histoires intéressantes
-- Pouvoir lire sans obligation d’écrire
-- Découvrir des auteurs variés
+- Pouvoir lire sans obligation de produire du contenu
+- Découvrir de nouveaux auteurs
 
-**Frustrations :**
-- Difficulté à trouver des histoires de qualité
-- Contenus parfois trop courts ou trop longs sans indication claire
-- Peu de renouvellement sur certaines plateformes
+**Frustrations**
+- Difficulté à identifier rapidement des contenus de qualité
+- Formats de longueur peu clairs
+- Manque de renouvellement sur certaines plateformes
 
-**Attentes :**
-- Liberté de longueur pour les histoires normales
-- Un système de vote pour mettre en avant les meilleures histoires
-- Des illustrations pour améliorer l’expérience de lecture
+**Attentes**
+- Indication claire de la durée ou de la longueur des histoires
+- Système de vote pour mettre en avant les contenus appréciés
+- Présence d’illustrations pour enrichir l’expérience de lecture
 
 ---
 
 ## Entretien 2 – Camarade B (auteur amateur)
 
-**Habitudes :**
+**Habitudes**
 - Écrit des histoires de manière occasionnelle
-- Aime écrire librement, sans contrainte de longueur
-- Apprécie aussi les défis créatifs ponctuels
+- Apprécie l’écriture libre
+- Participe volontiers à des défis créatifs ponctuels
 
-**Besoins :**
-- Un espace pour publier des histoires sans limite de mots
+**Besoins**
+- Un espace simple pour publier des textes
 - Un cadre motivant pour écrire régulièrement
-- Des retours et une reconnaissance de la communauté
+- Des retours visibles de la communauté
 
-**Frustrations :**
-- Manque de motivation pour terminer certaines histoires
-- Peu de visibilité sur les plateformes existantes
-- Défis absents sur certains sites
+**Frustrations**
+- Difficulté à maintenir la motivation dans le temps
+- Faible visibilité sur les plateformes existantes
+- Manque de défis structurés
 
-**Attentes :**
-- Des histoires libres sans limite de mots
-- Des défis hebdomadaires avec contraintes (limite de mots, mots imposés)
-- Un gagnant chaque semaine pour valoriser les participants
+**Attentes**
+- Possibilité de publier des histoires sans contraintes strictes
+- Défis d’écriture réguliers avec règles claires (limite de mots, mots imposés)
+- Valorisation des participants via un système de vote ou de mise en avant
 
 ---
 
 ## Entretien 3 – Camarade C (utilisateur occasionnel)
 
-**Habitudes :**
-- Utilise les réseaux sociaux surtout pour se divertir
-- Passe peu de temps sur une seule application
+**Habitudes**
+- Utilise les réseaux sociaux principalement pour se divertir
+- Passe peu de temps sur une même application
 - Attiré par les contenus créatifs et visuels
 
-**Besoins :**
-- Une plateforme simple et intuitive
-- Une séparation claire entre histoires libres et défis
-- Du contenu varié et renouvelé régulièrement
+**Besoins**
+- Une plateforme simple et rapide à comprendre
+- Une distinction claire entre contenus libres et défis
+- Un renouvellement fréquent du contenu
 
-**Frustrations :**
-- Plateformes trop compliquées
-- Règles floues concernant les formats de publication
-- Manque d’originalité sur les réseaux sociaux classiques
+**Frustrations**
+- Interfaces trop complexes
+- Règles de publication peu explicites
+- Manque d’originalité sur les réseaux sociaux traditionnels
 
-**Attentes :**
-- Des histoires normales sans contraintes de longueur
-- Des défis courts et ludiques avec des règles claires
-- Des illustrations générées par intelligence artificielle
+**Attentes**
+- Des contenus courts et faciles à consommer
+- Des défis ludiques avec des règles simples
+- Une expérience visuelle renforçant l’immersion
 
 ---
 
 ## Synthèse des entretiens
 
-Les entretiens montrent que les utilisateurs souhaitent :
-- Une **liberté totale de longueur pour les histoires normales**
-- Des **défis d’écriture hebdomadaires avec contraintes spécifiques**
-- Un **système de vote communautaire**
-- Une **mise en avant régulière des meilleurs contenus**
-- Une **expérience enrichie par l’illustration via intelligence artificielle**
+Les entretiens mettent en évidence plusieurs attentes communes :
+- Un équilibre entre **écriture libre** et **formats courts encadrés**
+- Des **défis d’écriture réguliers** pour stimuler la créativité
+- Un **système de vote communautaire** favorisant l’engagement
+- Une **mise en avant équitable** des contenus appréciés
+- Une interface simple, claire et adaptée à une consommation rapide
 
-Ces retours confirment la pertinence d’un réseau social combinant écriture libre et défis créatifs encadrés.
+Ces retours confirment la pertinence d’un réseau social centré sur des contenus narratifs courts et des défis créatifs structurés.

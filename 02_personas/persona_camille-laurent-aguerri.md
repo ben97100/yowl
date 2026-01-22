@@ -1,68 +1,66 @@
-----------------------------------------
 # Persona – Lecteur aguerri
-----------------------------------------
+
 ## Identité
-- **Nom** : Camille Laurent
-- **Âge** : 25 ans
-- **Statut** : Chargé·e de communication
-- **Localisation** : France (grande ville)
+- Nom : Camille Laurent
+- Âge : 25 ans
+- Statut : Chargé·e de communication
+- Localisation : France (grande ville)
 
 ## Appareils utilisés
-- Liseuse numérique
-- Smartphone
+- Smartphone (principal)
 - Ordinateur portable
+- Liseuse numérique (occasionnel)
 
 ---
 
 ## Objectifs
 - Lire régulièrement des histoires de qualité.
 - Découvrir de nouveaux auteurs prometteurs.
-- Explorer des genres variés (fantasy, science-fiction, drame).
-- Sauvegarder et suivre ses lectures.
+- Explorer différents genres narratifs.
+- Sauvegarder et suivre ses lectures favorites.
 
 ---
 
 ## Motivations
-- Goût prononcé pour la littérature et la narration.
-- Curiosité pour les nouvelles voix et formats courts.
-- Recherche d’une plateforme organisée et fiable.
-- Plaisir de recommander des histoires aux autres lecteurs.
+- Intérêt marqué pour la littérature et la narration.
+- Curiosité pour les formats courts et créatifs.
+- Recherche d’une plateforme claire et bien organisée.
+- Plaisir de recommander des histoires à la communauté.
 
 ---
 
 ## Comportements
 - Lit plusieurs fois par semaine.
-- Sessions de lecture moyennes à longues (15 à 30 minutes).
-- Utilise activement les filtres, tags et classements.
-- Laisse occasionnellement des commentaires détaillés.
-- Suit certains auteurs sur la plateforme.
+- Sessions de lecture courtes à moyennes (5 à 15 minutes).
+- Utilise les tags et catégories pour explorer les contenus.
+- Laisse occasionnellement des commentaires.
+- Suit certains auteurs lorsqu’une fonctionnalité simple est disponible.
 
 ---
 
 ## Besoins
-- Contenus bien écrits et correctement structurés.
-- Informations claires (genre, résumé, durée de lecture).
-- Outils de sauvegarde (favoris, historique).
-- Système de recommandation pertinent.
-- Modération garantissant un bon niveau de qualité.
+- Histoires bien structurées et lisibles.
+- Informations claires (genre, résumé, durée estimée).
+- Possibilité de sauvegarder des contenus (favoris).
+- Découverte facilitée par des catégories ou défis.
+- Environnement modéré garantissant un minimum de qualité.
 
 ---
 
-## Points de friction (Pain Points)
+## Points de friction
 - Difficulté à trouver des histoires de qualité constante.
-- Trop de contenus non relus ou inachevés.
-- Manque de filtres avancés.
-- Recommandations peu pertinentes.
+- Trop de contenus inachevés ou peu travaillés.
+- Navigation confuse sur certaines plateformes.
+- Manque de clarté sur le format ou la durée de lecture.
 
 ---
 
 ## Citation
-> « J’aime découvrir de nouveaux talents, mais j’ai besoin d’un minimum de qualité et d’organisation. »
+> « J’aime découvrir de nouveaux talents, mais j’ai besoin d’un minimum de qualité et de clarté. »
 
 ---
 
-## Critères de succès (mesurables)
-- Lire **au moins 3 histoires par semaine**.
-- Ajouter **2 nouvelles histoires** aux favoris par mois.
-- Suivre **au moins 3 auteurs actifs**.
-- Revenir sur la plateforme **chaque semaine**.
+## Critères de succès
+- Lire au moins 2 à 3 histoires par semaine.
+- Ajouter régulièrement des histoires aux favoris.
+- Revenir sur la plateforme chaque semaine.

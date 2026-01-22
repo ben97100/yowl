@@ -30,7 +30,6 @@ body{
 .tales-nav-center{
   flex:1;
   display:flex;
-  justify-content:center;
 }
 
 .tales-nav-right{
