@@ -1,8 +1,18 @@
 services:
   frontend:
-    build: ./TalesIa
+    build: ./talesia
     container_name: frontend
     ports:
-      - "5500:5173"
+      - "5500:3000"
     volumes:
-      - ./TalesIa:/app/frontend
+      - ./talesia:/app/frontend
+      - /app/node_modules
+
+  backend:
+    build: ./Backend/backend_next
+    container_name: backend
+    ports:
+      - "5501:3000"
+    volumes:
+      - ./Backend/backend_next:/app/backend
+      - /app/node_modules
