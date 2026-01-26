@@ -6,7 +6,7 @@ services:
       - "5500:3000"
     volumes:
       - ./talesia:/app/frontend
-      - /app/node_modules
+      - /app/frontend/node_modules
 
   backend:
     build: ./Backend/backend_next
@@ -14,4 +14,15 @@ services:
     ports:
       - "5501:3000"
     volumes:
-      - ./TalesIa:/app/frontend
+      - ./Backend/backend_next:/app/backend
+      - /app/backend/node_modules
+
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: ${My_sql_password}
+      MYSQL_DATABASE: test_Tales
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d
+    ports:
+      - "3306:3306"
