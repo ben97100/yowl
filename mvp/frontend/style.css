@@ -4,31 +4,46 @@ body {
   font-family: 'Domine', serif;
 }
 
+
 .navbar {
   background: transparent;
 }
+.logo {
+  height: 70px;
+  width: auto;
+  display: block;
+}
 
 .search-bar input,
-.search-bar span {
+.search-bar span { 
   background: #111827;
   border: 1px solid #6b6bb3;
   color: white;
+  text-emphasis-color: white;
 }
+
+.search-bar input::placeholder {
+  color: #E7E9EB;
+  opacity: 1; 
+}
+
 
 .btn-gradient {
   background: linear-gradient(90deg, #9b87ff, #d6c9ff);
   color: black;
-  border: none;
+  border: none
 }
 
 .avatar {
-  width: 42px;
-  height: 42px;
-  border: 2px solid white;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
+  border: 3px solid #9b87ff;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 2rem;
+  background: #2b2f55;
 }
 
 .divider {
@@ -80,6 +95,107 @@ body {
 }
 
 .challenge-btn {
+  border: 1px solid #6b6bb3;
   border-radius: 16px;
   padding: 18px;
+  border: 1px solid #6b6bb3;
+}
+
+.modal-content.story-modal {
+  background: radial-gradient(circle at top, #2b3a55, #12182a);
+  border-radius: 24px;
+  padding: 10px;
+  color: white;
+  border: none;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.story-input,
+.story-textarea {
+  background: #e9ecef;
+  border-radius: 10px;
+  border: none;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+
+.choose-img-btn {
+  background: #f1f3f5;
+  border-radius: 8px;
+  border: none;
+  font-weight: 500;
+}
+.choose-img-btn:hover {
+  background:#9b87ff;
+}
+
+.post-btn {
+  background: transparent;
+  border: 2px solid #9b87ff;
+  color: white;
+  padding: 10px 26px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.post-btn:hover {
+  background: #9b87ff;
+  color: black;
+}
+
+.modal-lg {
+  max-width: 1024px;
+  height: 800px;
+}
+
+.profile-modal {
+  background: radial-gradient(circle at top, #1c2335, #0e1320);
+  color: white;
+}
+
+
+.profile-header i {
+  cursor: pointer;
+}
+
+
+.profile-avatar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 3px solid #9b87ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6rem;
+  background: #2b2f55;
+}
+
+.outline-btn {
+  border: 1px solid #9b87ff;
+  background: transparent;
+  color: white;
+  padding: 10px 30px;
+  border-radius: 12px;
+}
+
+.logout-btn {
+  border: 2px solid #ff5c5c;
+  background: transparent;
+  color: white;
+  padding: 12px 60px;
+  border-radius: 12px;
+  margin-top: 30px;
+}
+
+.my-post-card {
+  width: 700px;
+  padding: 30px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #7c8da3, #5c6675);
+}
+
+.story-card.small {
+  height: 180px;
 }
