@@ -14,5 +14,4 @@ services:
     ports:
       - "5501:3000"
     volumes:
-      - ./Backend/backend_next:/app/backend
-      - /app/node_modules
+      - ./TalesIa:/app/frontend
