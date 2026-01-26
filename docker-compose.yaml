@@ -6,3 +6,4 @@ services:
       - "5500:5173"
     volumes:
       - ./TalesIa:/app/frontend
+      - /app/frontend/node_modules
