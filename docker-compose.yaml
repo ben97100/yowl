@@ -1,0 +1,8 @@
+services:
+  frontend:
+    build: ./TalesIa
+    container_name: frontend
+    ports:
+      - "5500:5173"
+    volumes:
+      - ./TalesIa:/app/frontend
