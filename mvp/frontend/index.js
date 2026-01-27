@@ -14,3 +14,29 @@ const toggle = document.getElementById("themeToggle");
     toggle.classList.toggle("bi-moon");
     toggle.classList.toggle("bi-sun");
   });
+
+  function openStory(id) {
+  window.location.href = `story.html?id=${id}`;
+}
+const stories = {
+  1: {
+    title: "L'incroyable histoire de la magie des malbars",
+    content: `
+      <p>Lorem ipsum dolor sit amet...</p>
+      <p>Duiz aliquet a quam et vestibulum...</p>
+    `
+  },
+  2: {
+    title: "exemple pour voir si ca marche",
+    content: `
+    <p>salut raph</p>`
+  }
+}
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+if (stories[id]) {
+  document.querySelector(".story-title").innerText = stories[id].title;
+  document.querySelector(".story-text").innerHTML = stories[id].content;
+}
