@@ -16,8 +16,12 @@ app.use('/post/my/story',post)
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, '../frontend', 'index.html'));
 });
+app.get("/register",(req,res)=>{
+    res.sendFile(path.join(__dirname,"../frontend","auth.html"))
+})
 
-const PORT =  7721;
+
+const PORT =  7722;
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
 });
