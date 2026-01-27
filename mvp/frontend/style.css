@@ -1,0 +1,333 @@
+:root {
+  --bg-main: #0e1320;
+  --bg-secondary: #1c2335;
+  --bg-card: #2b2f55;
+  --bg-input: #111827;
+  --bg-modal: radial-gradient(circle at top, #2b3a55, #12182a);
+  --bg-profile: radial-gradient(circle at top, #1c2335, #0e1320);
+  --text-main: #ffffff;
+  --text-muted: #bfc4ff;
+  --text-dark: #000000;
+  --border-main: #6b6bb3;
+  --primary: #9b87ff;
+  --primary-soft: #d6c9ff;
+  --danger: #ff5c5c;
+  --input-bg-light: #e9ecef;
+  --input-placeholder: #e7e9eb;
+  --card-overlay: rgba(10, 15, 30, 0.85);
+  --shadow-heavy: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+
+body.light-mode {
+  --bg-main: #eeeeee;
+  --bg-secondary: #f6f7fb;
+  --bg-card: #ffffff;
+
+  --text-main: #1b1e2e;
+  --text-secondary: #ffffff;
+  --text-muted: #6b7280;
+
+  --primary: #8b7cff;
+  --primary-soft: #e5e1ff;
+  --border-main: #9b87ff;
+  font-family: Domine, Serif;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: Domine, Serif;
+}
+
+.navbar {
+  background: var(--bg-secondary);
+}
+
+
+.divider {
+  border-color: var(--border-main);
+  margin: 20px 0;
+}
+
+.logo {
+  height: 70px;
+  width: auto;
+  display: block;
+}
+.light-logo {
+  display: none;
+}
+
+body.light-mode .dark-logo {
+  display: none;
+}
+
+body.light-mode .light-logo {
+  display: block;
+}
+
+
+.avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+body.light-mode .avatar {
+  background: var(--bg-card);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.search-bar input,
+.search-bar span { 
+  background: #111827;
+  border: 1px solid #6b6bb3;
+  color: white;
+  text-emphasis-color: white;
+}
+
+.search-bar input::placeholder {
+  color: #E7E9EB;
+  opacity: 1; 
+}
+
+body.light-mode .search-bar input,
+body.light-mode .search-bar span {
+  background: var(--primary-soft);
+  border: 1px solid var(--border-main);
+  color: var(--text-main);
+}
+
+body.light-mode.search-bar input::placeholder {
+  color: #6b5fd6;
+}
+body.light-mode .btn-outline-light {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+body.light-mode .btn-outline-light.active {
+  background: var(--primary);
+  color: white;
+}
+
+
+.btn-gradient {
+  background: linear-gradient(90deg, var(--primary), var(--primary-soft));
+  color: var(--text-dark);
+  border: none;
+}
+body.light-mode .btn-gradient {
+  background: linear-gradient(90deg, #2A4076, #151C2B);
+  color: var(--text-secondary);
+  border: 2px solid;
+  border-color: #C2B4FF;
+}
+
+.category-select {
+  background: linear-gradient(180deg, var(--bg-secondary), var(--bg-main))²;
+  color: var(--text-main);
+  border: 1px solid var(--border-main);
+}
+
+.challenge-btn {
+  border: 1px solid var(--border-main);
+  border-radius: 16px;
+  padding: 18px;
+  background: linear-gradient(180deg, var(--bg-secondary), var(--bg-main));
+}
+
+body.light-mode .challenge-btn {
+  background: linear-gradient(135deg, #b8a9ff, #8b7cff);
+  color: white;
+  border: none;
+}
+
+
+.story-card {
+  position: relative;
+  height: 260px;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.story-card.small {
+  height: 180px;
+}
+
+.story-content {
+  background: var(--card-overlay);
+  padding: 16px;
+  border-radius: 12px;
+  width: 80%;
+  margin: 20px;
+}
+
+.story-footer {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  display: flex;
+  gap: 15px;
+  font-size: 0.9rem;
+}
+body.light-mode .story-content {
+  background: white;
+  color: var(--text-main);
+}
+
+body.light-mode .story-footer {
+  color: #4b5563;
+}
+
+
+
+.ranking-card {
+  border: 1px solid var(--border-main);
+  border-radius: 16px;
+  padding: 24px;
+  background: linear-gradient(180deg, var(--bg-secondary), var(--bg-main));
+}
+
+.ranking-card ol {
+  padding-left: 20px;
+}
+
+body.light-mode .ranking-card {
+  background: var(--primary);
+  color: white;
+  border: none;
+}
+
+body.light-mode .ranking-card li {
+  margin-bottom: 6px;
+}
+
+.modal-content.story-modal {
+  width: 1100px;
+  height: 800px;
+  background: var(--bg-modal);
+  border-radius: 24px;
+  padding: 10px;
+  color: var(--text-main);
+  border: none;
+  box-shadow: var(--shadow-heavy);
+}
+
+body.light-mode .modal-content.story-modal{
+  width: 1100px;
+  height: 800px;
+  background: linear-gradient(180deg, #8969FF, #523F99);
+  border-radius: 24px;
+  padding: 10px;
+  color: var(--text-main);
+  border: none;
+  box-shadow: var(--shadow-heavy);
+
+}
+.story-input,
+.story-textarea {
+  background: var(--input-bg-light);
+  border-radius: 10px;
+  border: none;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+.choose-img-btn {
+  background: var(--input-bg-light);
+  border-radius: 8px;
+  border: none;
+  font-weight: 500;
+}
+
+.choose-img-btn:hover {
+  background: var(--primary);
+  color: var(--text-dark);
+}
+
+.post-btn {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--text-main);
+  padding: 10px 26px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.post-btn:hover {
+  background: var(--primary);
+  color: var(--text-dark);
+}
+
+.modal-lg {
+  max-width: 1024px;
+  height: 800px;
+}
+
+.profile-modal {
+  background: var(--bg-profile);
+  color: var(--text-main);
+}
+body.light-mode .profile-modal {
+  background: var(--bg-main);
+}
+.profile-header i {
+  cursor: pointer;
+}
+
+.profile-avatar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6rem;
+}
+body.light-mode .profile-avatar {
+  background: var(--bg-card);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.outline-btn {
+  border: 2px solid var(--primary);
+  background: transparent;
+  color: var(--text-main);
+  padding: 10px 30px;
+  border-radius: 12px;
+}
+
+.logout-btn {
+  border: 2px solid var(--danger);
+  background: transparent;
+  color: var(--text-main);
+  padding: 12px 60px;
+  border-radius: 12px;
+  margin-top: 30px;
+}
+
+.my-post-card {
+  width: 700px;
+  padding: 30px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #7c8da3, #5c6675);
+}
+body.light-mode .my-post-card{
+  width: 700px;
+  padding: 30px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #8969FF, #523F99);
+  
+}
