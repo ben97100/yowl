@@ -19,3 +19,4 @@ function showLogin() {
   titleRegister.classList.add("d-none");
   titleLogin.classList.remove("d-none");
 }
+
