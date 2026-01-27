@@ -104,7 +104,7 @@ body.light-mode .search-bar span {
   color: var(--text-main);
 }
 
-body.light-mode .search-bar input::placeholder {
+body.light-mode.search-bar input::placeholder {
   color: #6b5fd6;
 }
 body.light-mode .btn-outline-light {
@@ -131,7 +131,7 @@ body.light-mode .btn-gradient {
 }
 
 .category-select {
-  background: transparent;
+  background: linear-gradient(180deg, var(--bg-secondary), var(--bg-main))²;
   color: var(--text-main);
   border: 1px solid var(--border-main);
 }
@@ -140,7 +140,9 @@ body.light-mode .btn-gradient {
   border: 1px solid var(--border-main);
   border-radius: 16px;
   padding: 18px;
+  background: linear-gradient(180deg, var(--bg-secondary), var(--bg-main));
 }
+
 body.light-mode .challenge-btn {
   background: linear-gradient(135deg, #b8a9ff, #8b7cff);
   color: white;
