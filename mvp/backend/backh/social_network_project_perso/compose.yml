@@ -1,0 +1,10 @@
+services:
+  sql:
+    image: mysql:8.1
+    container_name: mysql10
+    ports:
+      - 8888:3306
+    volumes:
+      - ./base.sql:/docker-entrypoint-initdb.d/init.sql:z
+    environment:
+      MYSQL_ROOT_PASSWORD: root

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>story page</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: #ececec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.story-box {
+    width: 80%;
+    max-width: 1000px;
+    height: 80vh;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* HEADER */
+.story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.story-author {
+    color: #777;
+    font-size: 14px;
+}
+
+.like-btn {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-size: 20px;
+}
+
+.like-btn.liked {
+    color: red;
+}
+
+/* STORY */
+.story-title {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.story-content {
+    flex: 2;
+    /* overflow-y: auto;
+    overflow-x: hidden;
+    white-space: pre-wrap; */
+    line-height: 1.6;
+    padding-right: 10px;
+    border-bottom: 1px solid #eee;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+}
+
+/* COMMENTS */
+.comments-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+    min-height: 0; /* 🔥 clé du scroll */
+}
+
+.comments-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.comments-list {
+    flex: 1;
+    overflow-y: auto;
+    background: #f7f7f7;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.comment {
+    font-size: 14px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+/* ADD COMMENT */
+.comment-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.comment-form textarea {
+    flex: 1;
+    resize: none;
+    height: 60px;
+    padding: 8px;
+}
+
+.comment-form button {
+    width: 100px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="story-box">
+
+    <div class="story-header">
+        <div id="author" class="story-author"></div>
+        <button id="likeBtn" class="like-btn">❤️ <span id="likeCount">0</span></button>
+    </div>
+
+    <div id="title" class="story-title"></div>
+
+    <div id="content" class="story-content"></div>
+
+    <div class="comments-section">
+        <div class="comments-title">Commentaires</div>
+
+        <div id="commentsList" class="comments-list"></div>
+
+        <div class="comment-form">
+            <textarea id="commentInput" placeholder="Écrire un commentaire..."></textarea>
+            <button id="sendComment">Envoyer</button>
+        </div>
+    </div>
+
+</div>
+
+
+
+<script src="http://localhost:3000/socket.io/socket.io.js"></script>
+<script>
+
+    function getModeRoom(){
+        const modeRoom = sessionStorage.getItem("currentRoom")
+        return modeRoom
+    }
+
+
+    function getCurrentroom(){
+        const storyId = sessionStorage.getItem("storyId")
+        const currentRoom = "s" + storyId
+        return currentRoom
+    }
+
+    function getToken(){
+        const token = sessionStorage.getItem("token")
+        return token
+    }
+
+    function getStoryId(){
+    const storyId = sessionStorage.getItem("storyId")
+    return storyId
+    }
+
+    async function getStory(storyId){
+        const res = await fetch("/getStory", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({ storyId })
+        })
+
+        const data = await res.json()
+        const story = data.story[0]
+
+        document.getElementById("author").innerText = `Posté par ${story.username}`
+        document.getElementById("title").innerText = story.title
+        document.getElementById("content").innerText = story.content
+    }
+
+    async function likeStory(modeRoom,currentRoom,token,storyId){
+        const res = await fetch("/verifLike",{
+            method: "POST",
+            headers: {"Content-Type":"application/json","Authorization":"Bearer " + token},
+            body : JSON.stringify({modeRoom,currentRoom,storyId})
+        })
+        const data = await res.json()
+        //alert(data.message || data.error)
+        console.log(data.message || data.error)
+
+    }
+
+    function btnLike(modeRoom,currentRoom,token,storyId){
+        const btnLike = document.getElementById("likeBtn")
+        btnLike.addEventListener("click",()=>likeStory(modeRoom,currentRoom,token,storyId) )
+    }
+
+    async function chargementLikes(storyId){
+        const res = await fetch("/chargementLikes",{
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({storyId})
+        })
+        const data = await res.json()
+        const nbLikes = data.nb_Likes
+        updateLike(nbLikes)
+      }
+
+    function updateLike(nbLikes){
+        const likeCount = document.getElementById("likeCount")
+        likeCount.innerText = nbLikes
+    }
+
+    function joinRoom(currentRoom) {
+        socket.emit("join-room",({currentRoom}))
+    }
+
+    document.addEventListener("DOMContentLoaded", async() => {
+        const modeRoom = getModeRoom()
+        const currentRoom = getCurrentroom()
+        const token = getToken()
+        const storyId = getStoryId()
+        getStory(storyId)
+        btnLike(modeRoom,currentRoom,token,storyId)
+        chargementLikes(storyId)
+        joinRoom(currentRoom)
+        btnComment(currentRoom,token,storyId)
+        chargementComment(storyId)
+    })
+
+    const socket = io("http://localhost:3000")
+    socket.on("update-like",({nbLikes})=>{
+        console.log(nbLikes)
+        updateLike(nbLikes)
+    })
+    socket.on("new-comment",({username,content})=>{
+        console.log(username,content)
+        showComment(username,content)
+    })
+
+
+
+
+
+
+
+
+    //     <div class="comments-section">
+    //     <div class="comments-title">Commentaires</div>
+
+    //     <div id="commentsList" class="comments-list"></div>
+
+    //     <div class="comment-form">
+    //         <textarea id="commentInput" placeholder="Écrire un commentaire..."></textarea>
+    //         <button id="sendComment">Envoyer</button>
+    //     </div>
+    // </div>
+
+
+    async function btnComment(currentRoom,token,storyId){
+        const btnComment = document.getElementById("sendComment")
+        btnComment.addEventListener("click",()=> {
+            const content = document.getElementById("commentInput").value 
+            if(!content){
+                return null
+            }
+            insertComment(currentRoom,token,storyId,content)
+        } )
+        }
+
+
+    async function insertComment(currentRoom,token,storyId,content){
+        const res = await fetch("/insertComment",{
+            method: "POST",
+            headers: {"Content-Type":"application/json","Authorization":"Bearer " + token},
+            body: JSON.stringify({currentRoom,storyId,content})
+        })
+    }
+
+
+    function showComment(username,content){
+        const input = document.getElementById("commentInput")
+        const div = document.createElement("div")
+        div.classList.add("comment")
+        div.innerText = `${username} \n${content}`
+
+        document.getElementById("commentsList").appendChild(div)
+        input.value = ""
+    }
+
+    async function chargementComment(storyId){
+        const res = await fetch("/chargementComments",{
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({storyId})
+        })
+        const data = await res.json()
+        const comments = data.comments
+        comments.forEach(comment => {
+            const username = comment.username
+            const content = comment.content
+            showComment(username,content)
+        });
+    }
+
+</script>
+
+</body>
+</html>

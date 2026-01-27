@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="nbTrophies"></p>
+
+<script>
+    async function getTrophies(){
+        const token = sessionStorage.getItem("token")
+        const reqTrophies = await fetch("/getTrophies",{
+            method: "POST",
+            headers: {"Content-Type":"application/json", "Authorization": "Bearer " + token},
+        })
+        const resTrophies = await reqTrophies.json()
+        console.log(resTrophies)
+        document.getElementById("nbTrophies").innerText = `VOUS AVEZ ${resTrophies.nbTrophiesNormal} normal et ${resTrophies.nbTrophiesChallenge} challenge`
+    }
+    getTrophies()
+</script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home page</title>
+    <!-- <style>
+.story-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 par ligne */
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.story-box {
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 15px;
+    background: #f9f9f9;
+}
+
+.story-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.story-author {
+    font-size: 14px;
+    color: #555;
+}
+</style> -->
+
+<style>
+    body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ececec;
+}
+
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+}
+
+.mode-btn {
+    padding: 10px 15px;
+    cursor: pointer;
+    border: 1px solid #333;
+    background: white;
+    border-radius: 6px;
+}
+
+
+
+/* BOUTON */
+.open-form-btn {
+    margin: 15px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+/* LAYOUT */
+.page-layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr; /* stories | classement */
+    gap: 20px;
+    padding: 20px;
+}
+
+/* STORIES */
+.story-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.story-box {
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.story-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.story-author {
+    font-size: 13px;
+    color: #555;
+}
+
+/* CLASSEMENT */
+.classement-zone {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.classement-zone ul {
+    list-style: none;
+    padding: 0;
+}
+
+.classement-zone li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* OVERLAY FORM */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.story-form-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+</style>
+
+</head>
+<body>
+    <!-- <input id="title" placeholder="title">
+    <textarea id="content" rows="5" placeholder="..."></textarea>
+
+    <button id="btn-story">publish</button>
+    <p id="message_space"></p>
+
+    <button id="btn-mode"></button>
+
+    <div id="list-story" class="story-container"></div>
+ -->
+
+<!-- <button id="openStoryForm" class="open-form-btn">➕ Nouvelle histoire</button> -->
+
+
+
+
+<!-- <div class="top-bar">
+    <button id="openStoryForm" class="open-form-btn">➕ Nouvelle histoire</button>
+    <button id="btn-mode" class="mode-btn"></button>
+</div> -->
+
+<div class="top-bar">
+    <button id="openStoryForm" class="open-form-btn">➕ Nouvelle histoire</button>
+    <div>
+        <button id="challengeBtn" class="mode-btn">📜 Challenge</button>
+        <button id="btn-mode" class="mode-btn"></button>
+    </div>
+</div>
+
+
+<div class="page-layout">
+
+    <!-- STORIES -->
+    <div class="stories-zone">
+        <div id="list-story" class="story-container"></div>
+    </div>
+
+    <!-- CLASSEMENT -->
+    <div class="classement-zone">
+        <h3>🏆 Classement</h3>
+        <ul id="classementList"></ul>
+    </div>
+
+</div>
+
+<!-- FORM STORY (CACHÉ) -->
+<div id="storyFormOverlay" class="overlay hidden">
+    <div class="story-form-card">
+        <input id="title" placeholder="Titre">
+        <textarea id="content" rows="5" placeholder="Votre histoire..."></textarea>
+        <button id="btn-story">Publier</button>
+        <button id="closeStoryForm">Fermer</button>
+        <p id="message_space"></p>
+    </div>
+</div>
+
+
+
+<!-- CHALLENGE CARD -->
+<div id="challengeOverlay" class="overlay hidden">
+    <div class="story-form-card">
+        <h3>🔥 Challenge du jour</h3>
+
+        <p>
+            <strong>Nombre de mots maximum :</strong>
+            <span id="challengeWords"></span>
+        </p>
+
+        <p><strong>Mots imposés :</strong></p>
+        <ul id="challengeList"></ul>
+
+        <button id="closeChallenge">Fermer</button>
+    </div>
+</div>
+
+
+<script src="http://localhost:3000/socket.io/socket.io.js"></script>
+
+    
+<script>
+
+
+
+
+
+
+
+
+    async function sendStory(token,currentRoom){
+        const title = document.getElementById("title").value 
+        const content = document.getElementById("content").value
+        const message_space = document.getElementById("message_space")
+        if(!title || !content){
+            return document.getElementById("message_space").innerText = "veullez remplir tout les champs"
+        }
+        const res = await fetch("/verifStory",{
+            method: "POST",
+            headers: {"Content-Type":"application/json","Authorization": "Bearer " + token},
+            body: JSON.stringify({title,content,currentRoom})
+        })
+        const message = await res.json()
+        if(message.error){
+            return message_space.innerText = message.error
+        }
+        console.log(message.message)
+        message_space.innerText = message.message
+        
+    }
+
+    function initialisationRoom(){
+        let currentRoom = sessionStorage.getItem("currentRoom")
+        let nextRoom
+        if(!currentRoom){
+            currentRoom = "0";
+            nextRoom = "1"
+            sessionStorage.setItem("currentRoom",currentRoom)
+        }
+        else  if (currentRoom == "0"){
+            nextRoom = "1"
+        }
+        else if(currentRoom == "1"){
+            nextRoom = "0"
+        }
+        return {currentRoom,nextRoom}
+    }
+
+    function buttonNextRoom(nextRoom){
+        const btnMode = document.getElementById("btn-mode")
+        if(nextRoom == "1"){
+            btnMode.innerText = "go to the challenge board"
+        }
+        else if(nextRoom == "0"){
+            btnMode.innerText = "go to the normal board"
+        }
+        btnMode.addEventListener("click",()=>{
+            sessionStorage.setItem("currentRoom",nextRoom)
+            window.location.href = "/home"
+        })
+    }
+
+    function joinRoom(currentRoom){
+        socket.emit("join-room",({currentRoom}))
+    }
+    
+    function buttonSendStory(token,currentRoom){
+        const btnStory = document.getElementById("btn-story")
+        btnStory.addEventListener("click",()=>sendStory(token,currentRoom))
+    }
+
+    function showStory(username, title, storyId) {
+        const container = document.getElementById("list-story")
+
+        const box = document.createElement("div")
+        box.classList.add("story-box")
+
+        box.innerHTML = `
+            <div class="story-title">${title}</div>
+            <div class="story-author">poste de ${username}</div>
+        `
+
+        box.addEventListener("click",()=>{
+            sessionStorage.setItem("storyId",storyId)
+            window.location.href = "/story"
+        })
+        container.appendChild(box)
+    }
+
+    async function chargementStory(currentRoom){
+        const res = await fetch("/chargement",{
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({currentRoom})
+        })
+        const data = await res.json()
+        console.log(data)
+        const stories = data.stories
+        console.log(stories)
+        stories.forEach(story =>{
+            const username = story.username
+            const title = story.title
+            const storyId = story.storyId 
+            showStory(username,title,storyId)
+        })
+    }
+
+    const socket = io("http://localhost:3000")
+    socket.on("new-story",({username,title,storyId})=>{
+        showStory(username,title,storyId)
+    })
+    socket.on("refresh-classement",({classement})=>{
+        console.log("ceci est un classement refresh")
+        console.log(classement)
+        showClassement(classement)
+    })
+
+
+    async function chargementClassement(currentRoom){
+        console.log(currentRoom,"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+        const res = await fetch("/chargementClassement",{
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({currentRoom})
+        })
+        const data = await res.json()
+        const classement = data.classement
+        console.log(classement)
+        console.log(data)
+        showClassement(classement)
+
+    }
+
+    document.addEventListener("DOMContentLoaded",async()=>{
+        const token =  sessionStorage.getItem("token")
+        const {currentRoom,nextRoom} = initialisationRoom()
+        buttonNextRoom(nextRoom)
+        joinRoom(currentRoom)
+        buttonSendStory(token,currentRoom)
+        chargementStory(currentRoom)
+        chargementClassement(currentRoom)
+        btnOpen()
+        btnChallenge()
+        getInfoWords()
+        
+    })
+
+    function btnOpen(){
+        const openBtn = document.getElementById("openStoryForm")
+        const overlay = document.getElementById("storyFormOverlay")
+        const closeBtn = document.getElementById("closeStoryForm")
+
+        openBtn.addEventListener("click", () => {
+            overlay.classList.remove("hidden")
+        })
+
+        closeBtn.addEventListener("click", () => {
+            overlay.classList.add("hidden")
+        })
+    }
+    
+
+    function showClassement(classement) {
+        const ul = document.getElementById("classementList")
+        ul.innerHTML = ""
+
+        classement.forEach((user) => {
+            const li = document.createElement("li")
+            li.innerText = `${user.username} - ${user.total_likes}`
+            ul.appendChild(li)
+        })
+    }
+
+
+
+    socket.on("challenge",({totalNumberWords,listWords})=>{
+        console.log(totalNumberWords)
+        let challengeData = {}
+        challengeData.totalNumberWords = totalNumberWords
+        challengeData.listWords = listWords
+        openChallengeCard(challengeData)
+    })
+
+    socket.on("reset",()=>{
+        document.getElementById("list-story").innerHTML= ""
+    })
+
+
+    function openChallengeCard(challengeData) {
+    const overlay = document.getElementById("challengeOverlay")
+    const wordsSpan = document.getElementById("challengeWords")
+    const list = document.getElementById("challengeList")
+
+    wordsSpan.innerText = challengeData.totalNumberWords || "—"
+    list.innerHTML = ""
+
+    challengeData.listWords.forEach(word => {
+        const li = document.createElement("li")
+        li.innerText = word
+        list.appendChild(li)
+    })
+
+    const btnCloseChallenge = document.getElementById("closeChallenge")
+    btnCloseChallenge.addEventListener("click",()=>closeChallengeCard(overlay))
+
+    //overlay.classList.remove("hidden")
+}
+
+    function closeChallengeCard(overlay) {
+        overlay.classList.add("hidden")
+        //.getElementById("challengeOverlay").classList.add("hidden")
+    }
+
+    function showChallengeCard(overlay){
+        overlay.classList.remove("hidden")
+    }
+
+    function btnChallenge(){
+        const overlay = document.getElementById("challengeOverlay")
+        const closeBtn = document.getElementById("closeChallenge")
+        const btnOpenChallenge = document.getElementById("challengeBtn")
+        const btnCloseChallenge = document.getElementById("closeChallenge")
+        //btnChallenge.classList.add("hidden")
+        btnOpenChallenge.addEventListener("click",()=>showChallengeCard(overlay))
+        btnCloseChallenge.addEventListener("click",()=>closeChallengeCard(overlay))
+    }
+
+    async function getInfoWords(){
+        const res = await fetch("/getInfoWords",{
+            method: "POST"
+        })
+        const data = await res.json()
+        console.log("ceci est les données:",data)
+        openChallengeCard(data)
+    }
+
+</script>
+</body>
+</html>
