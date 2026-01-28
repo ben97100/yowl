@@ -3,12 +3,10 @@ CREATE TABLE `users` (
   `username` VARCHAR(255) NOT NULL,
   `email` VARCHAR(255) UNIQUE NOT NULL,
   `password_hash` VARCHAR(255) NOT NULL,
-  `age` INT NOT NULL,
-  `sexe` BOOLEAN,
   `picture_profile` INT
 );
 
-CREATE TABLE `stories` (
+CREATE TABLE stories (
   `id` INT PRIMARY KEY AUTO_INCREMENT,
   `user_id` INT NOT NULL,
   `title` VARCHAR(255) NOT NULL,
