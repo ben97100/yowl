@@ -68,6 +68,8 @@ body.light-mode .dark-logo {
 
 body.light-mode .light-logo {
   display: block;
+  height:80px;
+  width: auto;
 }
 
 
@@ -365,15 +367,37 @@ body.light-mode .category-select{
   border-radius: 24px;
 }
 
+body.light-mode .story-page{
+  background:#4B5563
+}
+
 .story-title {
   font-size: 2rem;
   margin-bottom: 24px;
   text-decoration: underline;
+  font-style: bold;
+}
+
+body.light-mode .story-title {
+  color: white
+}
+.story-titles {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+  text-decoration: underline;
+  font-style: bold;
+}
+
+body.light-mode .story-titles {
+  color: black
 }
 
 .story-text p {
   line-height: 1.7;
-  margin-bottom: 18px;
+}
+
+body.light-mode .story-text p{
+  color:white
 }
 
 .comments-box {
@@ -382,10 +406,17 @@ body.light-mode .category-select{
   border-radius: 24px;
 }
 
+body.light-mode .comments-box{
+  background:#4B5563
+}
+
 .comment {
   display: flex;
   gap: 12px;
   margin-bottom: 16px;
+}
+body.light-mode .comment{
+  color:white
 }
 
 .comment img {
@@ -402,3 +433,15 @@ body.light-mode .category-select{
 .story-actions i {
   cursor: pointer;
 }
+
+body.light-mode .story-actions{
+  color: white;
+}
+
+body.light-mode .comment-title{
+  color:white
+}
+
+p{
+  margin-bottom:0px
+} 
