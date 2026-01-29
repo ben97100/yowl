@@ -44,3 +44,8 @@ if (stories[id]) {
   document.querySelector(".story-text").innerHTML = stories[id].content;
 }
 //-----------------------------------------------------------------------------------------------------\\
+
+const settings = document.querySelector(".bi-gear")
+settings.addEventListener("click", () =>{
+  window.location.href = `settings.html`;
+})
